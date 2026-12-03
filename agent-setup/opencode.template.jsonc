@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
+  "mcp": {
+    "servers": {
+      "windows-mcp": {
+        "type": "local",
+        "protocol": "2026-07-28",
+        "pool": true,
+        "cwd": "~",
+        "command": [
+          "__UVX__",
+          "windows-mcp",
+          "serve"
+        ],
+        "environment": {
+          "WINDOWS_MCP_SCREENSHOT_SCALE": "0.75",
+          "WINDOWS_MCP_DISABLE_FLASH": "1",
+          "WINDOWS_MCP_CONTROL": "1",
+          "WINDOWS_MCP_CONTROL_POLICY": "relaxed"
+        }
+      }
+    }
+  }
+}

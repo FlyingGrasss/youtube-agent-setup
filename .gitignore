@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets / credentials
+.env
+*.env
+cookies.txt
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Media: source clips, exports, previews
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.ts
+*.m4v
+*.flv
+*.wmv
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+
+# Model weights (never commit large binaries)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.gguf
+elraenn/.harness/models/**
+!elraenn/.harness/models/.gitkeep
+
+# Hidden work area: intermediate frames, URL list, logs, CSVs
+elraenn/.harness/frames3/
+elraenn/.harness/urls.txt
+elraenn/.harness/*.log
+elraenn/.harness/*.csv
+elraenn/.harness/__pycache__/
+elraenn/download-summary.txt
+
+# Local one-off experiments, not part of the shared toolkit
+elraenn/.harness/process*.py
+elraenn/.harness/test_*.py
+elraenn/.harness/compare_upscale.py
+elraenn/.harness/make_stills_v3.py
+elraenn/.harness/preview_watermark_only.py
+elraenn/.harness/probe3.py
+possible videos/
+
+# Generated stills and comparisons; keep only the three watermark mask images
+*.jpg
+*.jpeg
+*.png
+!elraenn/.harness/alpha_1.png
+!elraenn/.harness/alpha_2.png
+!elraenn/.harness/watermark_overlay.png
+
+# Original clips: ignore contents, keep folder placeholders
+elraenn/original clips/**
+!elraenn/original clips/.gitkeep
+!elraenn/original clips/Elraenn/
+!elraenn/original clips/Elraenn/.gitkeep
+!elraenn/original clips/RRaenee/
+!elraenn/original clips/RRaenee/.gitkeep
+
+# Edited results: ignore contents, keep folder placeholders
+elraenn/results after editing/**
+!elraenn/results after editing/.gitkeep
+!elraenn/results after editing/final versions/
+!elraenn/results after editing/final versions/.gitkeep

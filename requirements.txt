@@ -1,0 +1,8 @@
+# Core Python dependencies. Optional GPU extras are handled separately by
+# agent-setup/install.ps1 only when explicitly approved.
+yt-dlp
+imageio-ffmpeg
+opencv-python-headless
+numpy
+pillow
+scenedetect==0.7.3

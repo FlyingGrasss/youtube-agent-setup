@@ -1,0 +1,10 @@
+# Example URL list. Copy this file to urls.txt and replace the sample IDs
+# with the videos you want. Blank lines and lines starting with # are ignored.
+# Shorts links go to original clips\Elraenn\; all other links go to
+# original clips\RRaenee\.
+
+# Example Short (11-character placeholder ID)
+https://www.youtube.com/shorts/AAAAAAAAAAA
+
+# Example long video (11-character placeholder ID)
+https://www.youtube.com/watch?v=BBBBBBBBBBB
