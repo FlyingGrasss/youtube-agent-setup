@@ -39,6 +39,8 @@ stills are ignored; recreate them with the downloader and renderer.
 
 ## Quick start
 
+If you are sending this to a friend, send **[FRIEND_MESSAGE.txt](FRIEND_MESSAGE.txt)** — it contains the repo link and the exact prompt to paste into their OpenCode agent.
+
 See **[SETUP.md](SETUP.md)** for the full paste-to-your-agent guide: prerequisites,
 install, OpenCode App connection, MCP check, GitHub steps, and safe test renders.
 

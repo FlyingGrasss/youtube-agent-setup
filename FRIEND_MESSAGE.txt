@@ -1,0 +1,41 @@
+FRIEND SETUP — COPY THIS
+========================
+
+Repo: https://github.com/FlyingGrasss/youtube-agent-setup
+
+1. Open the repo link, click the green Code button, choose Download ZIP, and
+   extract it to a simple folder, for example C:\youtube-agent-setup.
+   (A GitHub account is not required for the ZIP. Create one only if you want to
+   clone/push later; SETUP.md has the optional steps.)
+
+2. Open the OpenCode App, open that folder as the project, and paste this into
+   the agent:
+
+--- PASTE BELOW ---
+Read SETUP.md in this folder and follow it in order on this Windows machine.
+First inspect what is already installed (Python, Node, uv/uvx, git/gh, OpenCode
+provider connection, windows-mcp) and report what you find. Install ONLY the
+missing pieces; never reinstall or overwrite working tools. Ask me for permission
+before installing the optional GPU PyTorch/spandrel stack and before creating any
+GitHub account, repository, or remote. Verify every step with the command in the
+guide and show the real output; do not claim a check passed if it did not run.
+Never put API keys, cookies, or tokens in the repository, in chat, or in logs.
+Stop and ask me if a step needs my sign-in, my API key, or a choice I have not
+made.
+--- END PASTE ---
+
+3. In the OpenCode App, run /connect, pick your provider, and paste your API key
+   there. Never put the key in a file or in chat.
+
+4. Run /mcps and confirm windows-mcp is connected. If it fails, SETUP.md explains
+   the uvx absolute-path fallback.
+
+5. The everyday workflow is: put links in elraenn\.harness\urls.txt → double-click
+   elraenn\DOWNLOAD.bat → drag a long video onto elraenn\SPLIT.bat → drag a clip
+   onto elraenn\RENDER NEW.bat → upload only from
+   elraenn\results after editing\final versions\.
+
+Requirements: Windows, Python 3.10+, Node.js. Rendering needs an NVIDIA GPU;
+downloading and splitting work without one.
+
+Only download/process content you own or have permission to use.
