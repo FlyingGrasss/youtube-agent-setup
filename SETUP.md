@@ -127,6 +127,9 @@ Run these from the `elraenn\` folder. Quote paths that contain spaces.
 - **`RENDER NEW.bat`** — drag a source MP4 onto it. It removes the old watermark,
   renders 1080x1920, and writes to `results after editing\final versions\`.
   Upload only from that folder.
+- **`UPLOAD.bat`** — optional YouTube Data API uploader. It uploads from
+  `final versions\` as private by default. See `UPLOAD_SETUP.md` for the one-time
+  Google Cloud OAuth setup.
 
 ## 6. Verification (before a big batch)
 

@@ -9,7 +9,7 @@ Bu klasör, bu çalışma alanında kullanılan OpenCode ayarlarını başka bir
 - `windows-mcp` MCP sunucusunu tanımlayan `opencode.jsonc` dosyasını oluşturur. Sizde zaten bir `opencode.jsonc` varsa ona dokunmaz; yanına `opencode.template.jsonc` koyar ve siz birleştirirsiniz.
 - Gerekli klasörleri hazırlar: `elraenn\.harness\models`, `elraenn\original clips\Elraenn`, `elraenn\original clips\RRaenee`, `elraenn\results after editing\final versions`.
 - Eksikse `elraenn\.harness\urls.txt` dosyasını örnek listeden oluşturur.
-- Python paketlerini (`yt-dlp`, `opencv-python-headless`, `numpy`, `pillow`, `imageio-ffmpeg`, `scenedetect`) kurar. NVIDIA varsa CUDA PyTorch + spandrel'ı teklif eder ve eksik Real-ESRGAN modelini indirir.
+- Python paketlerini (`yt-dlp`, `opencv-python-headless`, `numpy`, `pillow`, `imageio-ffmpeg`, `scenedetect`, `google-api-python-client`, `google-auth-oauthlib`) kurar. NVIDIA varsa CUDA PyTorch + spandrel'ı teklif eder ve eksik Real-ESRGAN modelini indirir.
 
 ## Çalıştırma
 

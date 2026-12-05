@@ -11,6 +11,11 @@ cookies.txt
 *.pem
 *.p12
 *.pfx
+client_secret*.json
+token*.json
+*oauth*.json
+youtube-uploader-state.json
+upload-*.log
 
 # Media: source clips, exports, previews
 *.mp4
