@@ -1,41 +1,41 @@
-FRIEND SETUP — COPY THIS
-========================
+Merhaba! YouTube Shorts işleri için hazırladığım paket burada:
 
-Repo: https://github.com/FlyingGrasss/youtube-agent-setup
+https://github.com/FlyingGrasss/youtube-agent-setup
 
-1. Open the repo link, click the green Code button, choose Download ZIP, and
-   extract it to a simple folder, for example C:\youtube-agent-setup.
-   (A GitHub account is not required for the ZIP. Create one only if you want to
-   clone/push later; SETUP.md has the optional steps.)
+1. Linki aç, yeşil "Code" butonuna bas, "Download ZIP" seç ve basit bir klasöre
+   çıkar (örnek: C:\youtube-agent-setup). GitHub hesabı şart değil; sadece ZIP
+   indireceksin.
 
-2. Open the OpenCode App, open that folder as the project, and paste this into
-   the agent:
+2. OpenCode App'i aç, çıkardığın klasörü proje olarak aç ve agent'a şunu yapıştır:
 
---- PASTE BELOW ---
-Read SETUP.md in this folder and follow it in order on this Windows machine.
-First inspect what is already installed (Python, Node, uv/uvx, git/gh, OpenCode
-provider connection, windows-mcp) and report what you find. Install ONLY the
-missing pieces; never reinstall or overwrite working tools. Ask me for permission
-before installing the optional GPU PyTorch/spandrel stack and before creating any
-GitHub account, repository, or remote. Verify every step with the command in the
-guide and show the real output; do not claim a check passed if it did not run.
-Never put API keys, cookies, or tokens in the repository, in chat, or in logs.
-Stop and ask me if a step needs my sign-in, my API key, or a choice I have not
-made.
---- END PASTE ---
+--- AŞAĞIDAKİNİ YAPIŞTIR ---
+Bu klasördeki SETUP.md dosyasını oku ve bu Windows bilgisayarda sırasıyla uygula.
+Önce nelerin kurulu olduğunu kontrol et (Python, Node, uv/uvx, git/gh, OpenCode
+sağlayıcı bağlantısı, windows-mcp) ve bana raporla. Sadece eksik olanları kur;
+çalışan hiçbir şeyi yeniden kurma veya üzerine yazma. GPU PyTorch/spandrel
+kurmadan ve herhangi bir GitHub hesabı/repo oluşturmadan önce benden izin iste.
+Her adımı rehberdeki komutla doğrula ve gerçek çıktıyı göster; çalıştırmadığın
+bir kontrolü geçti diye söyleme. API anahtarlarını, cookie'leri veya token'ları
+repoya, sohbete ya da loglara asla yazma. Giriş, API anahtarı veya benim
+vermediğim bir karar gerekiyorsa dur ve bana sor.
+--- BURAYA KADAR ---
 
-3. In the OpenCode App, run /connect, pick your provider, and paste your API key
-   there. Never put the key in a file or in chat.
+3. OpenCode App'te /connect komutunu çalıştır, sağlayıcını seç ve API anahtarını
+   oraya yapıştır. Anahtarı dosyaya veya sohbete yazma.
 
-4. Run /mcps and confirm windows-mcp is connected. If it fails, SETUP.md explains
-   the uvx absolute-path fallback.
+4. /mcps komutunu çalıştır ve windows-mcp'nin bağlı olduğunu kontrol et.
+   Bağlanmazsa SETUP.md'deki uvx tam yol çözümü var.
 
-5. The everyday workflow is: put links in elraenn\.harness\urls.txt → double-click
-   elraenn\DOWNLOAD.bat → drag a long video onto elraenn\SPLIT.bat → drag a clip
-   onto elraenn\RENDER NEW.bat → upload only from
-   elraenn\results after editing\final versions\.
+5. Günlük kullanım:
+   - Linkleri elraenn\.harness\urls.txt içine koy.
+   - elraenn\DOWNLOAD.bat dosyasına çift tıkla.
+   - Uzun videoyu elraenn\SPLIT.bat üzerine sürükle.
+   - Bir klibi elraenn\RENDER NEW.bat üzerine sürükle.
+   - YouTube'a sadece elraenn\results after editing\final versions\ klasöründen
+     yükle.
 
-Requirements: Windows, Python 3.10+, Node.js. Rendering needs an NVIDIA GPU;
-downloading and splitting work without one.
+Gereksinimler: Windows, Python 3.10+, Node.js. Render (filigran temizleme + AI
+upscale) için NVIDIA GPU gerekir; indirme ve bölme GPU'suz da çalışır. AI modeli
+kurulum sırasında otomatik indirilir.
 
-Only download/process content you own or have permission to use.
+Sadece sahibi olduğun veya izin aldığın içerikleri indir/işle.
