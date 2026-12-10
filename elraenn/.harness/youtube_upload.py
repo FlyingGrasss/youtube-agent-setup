@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -142,6 +143,7 @@ def metadata_for(path: Path, args, queue: dict) -> dict:
         "privacy": privacy,
         "publishAt": publish_at,
         "madeForKids": bool(made_for_kids),
+        "thumbnail": args.thumbnail or item.get("thumbnail"),
     }
 
 
@@ -191,6 +193,16 @@ def plan(args, data_dir: Path) -> list[dict]:
     out = []
     for path in candidates(args):
         meta = metadata_for(path, args, queue)
+        thumb = meta.get("thumbnail")
+        if thumb:
+            thumb_path = inside_final(Path(thumb), args.allow_outside)
+            if not thumb_path.is_file():
+                raise RuntimeError(f"Thumbnail not found: {thumb_path}")
+            if thumb_path.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+                raise RuntimeError(f"Thumbnail must be JPG or PNG: {thumb_path}")
+            if thumb_path.stat().st_size > 2 * 1024 * 1024:
+                raise RuntimeError(f"Thumbnail must be under 2 MB: {thumb_path}")
+            meta["thumbnail"] = str(thumb_path)
         digest = sha256(path)
         key = str(path.resolve())
         prev = state.get("uploads", {}).get(key)
@@ -213,9 +225,38 @@ def print_plan(items: list[dict], data_dir: Path) -> None:
         print(f"    {p.stat().st_size / 1048576:.1f} MB | privacy={m['privacy']} | title={m['title']}")
         if m["publishAt"]:
             print(f"    publishAt={m['publishAt']}")
+        if m.get("thumbnail"):
+            print(f"    thumbnail={m['thumbnail']}")
         if item["skip"]:
             print(f"    SKIP: {item['skip']}")
         print("    body=" + json.dumps(body_for(m), ensure_ascii=False))
+
+
+def set_thumbnail(youtube, video_id: str, path: Path, retries: int, delay: int, data_dir: Path, name: str) -> bool:
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    for attempt in range(1, retries + 1):
+        try:
+            youtube.thumbnails().set(
+                videoId=video_id,
+                media_body=MediaFileUpload(str(path), resumable=False),
+            ).execute()
+            log(f"THUMBNAIL {name}", data_dir)
+            return True
+        except HttpError as exc:
+            reason = str(exc)
+            retryable = any(x in reason for x in ("400", "404", "429", "500", "503"))
+            if retryable and attempt < retries:
+                log(f"THUMBNAIL WAIT {name} ({attempt}/{retries}): {exc}", data_dir)
+                time.sleep(delay)
+                continue
+            log(f"THUMBNAIL FAILED {name}: {exc}", data_dir)
+            return False
+        except Exception as exc:
+            log(f"THUMBNAIL FAILED {name}: {exc}", data_dir)
+            return False
+    return False
 
 
 def cmd_check(args, data_dir: Path) -> int:
@@ -294,6 +335,13 @@ def cmd_upload(args, data_dir: Path) -> int:
                 }
                 save_json(state_path, state)
                 log(f"DONE {path.name} -> https://youtu.be/{video_id}", data_dir)
+                if meta.get("thumbnail"):
+                    ok = set_thumbnail(
+                        youtube, video_id, Path(meta["thumbnail"]),
+                        args.thumbnail_retries, args.thumbnail_delay, data_dir, path.name,
+                    )
+                    state["uploads"][item["key"]]["thumbnail"] = ok
+                    save_json(state_path, state)
             except HttpError as exc:
                 failed += 1
                 reason = ""
@@ -313,6 +361,34 @@ def cmd_upload(args, data_dir: Path) -> int:
     return 5 if failed else 0
 
 
+def cmd_thumbnail(args, data_dir: Path) -> int:
+    if not args.video_id or not args.thumbnail:
+        print("ERROR: thumbnail requires --video-id and --thumbnail")
+        return 2
+    thumb = inside_final(Path(args.thumbnail), args.allow_outside)
+    if not thumb.is_file():
+        print(f"ERROR: thumbnail not found: {thumb}")
+        return 2
+    if thumb.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+        print("ERROR: thumbnail must be JPG or PNG")
+        return 2
+    if thumb.stat().st_size > 2 * 1024 * 1024:
+        print("ERROR: thumbnail must be under 2 MB")
+        return 2
+    from googleapiclient.discovery import build
+
+    try:
+        youtube = build("youtube", "v3", credentials=credentials(data_dir))
+    except Exception as exc:
+        print(f"ERROR: {exc}")
+        return 2
+    ok = set_thumbnail(
+        youtube, args.video_id, thumb,
+        args.thumbnail_retries, args.thumbnail_delay, data_dir, args.video_id,
+    )
+    return 0 if ok else 5
+
+
 def cmd_status(args, data_dir: Path) -> int:
     state = load_json(data_dir / "state.json", {"uploads": {}})
     uploads = state.get("uploads", {})
@@ -326,7 +402,7 @@ def cmd_status(args, data_dir: Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Upload finished Shorts to YouTube")
-    ap.add_argument("command", choices=["auth", "check", "upload", "status"])
+    ap.add_argument("command", choices=["auth", "check", "upload", "status", "thumbnail"])
     ap.add_argument("--file")
     ap.add_argument("--dir")
     ap.add_argument("--max", type=int, default=10)
@@ -341,7 +417,11 @@ def main() -> int:
     ap.add_argument("--publish-at")
     ap.add_argument("--made-for-kids", action="store_true")
     ap.add_argument("--not-made-for-kids", action="store_true")
-    ap.add_argument("--allow-outside", action="store_true", help="allow --file/--dir outside final versions")
+    ap.add_argument("--thumbnail", help="JPG/PNG under 2 MB; for long videos")
+    ap.add_argument("--video-id", help="existing YouTube video ID for the thumbnail command")
+    ap.add_argument("--thumbnail-retries", type=int, default=10)
+    ap.add_argument("--thumbnail-delay", type=int, default=30)
+    ap.add_argument("--allow-outside", action="store_true", help="allow --file/--dir/--thumbnail outside final versions")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--data-dir", default=str(DEFAULT_DATA))
     ap.add_argument("--client-secret", default=None)
@@ -360,6 +440,8 @@ def main() -> int:
         return cmd_upload(args, data_dir)
     if args.command == "status":
         return cmd_status(args, data_dir)
+    if args.command == "thumbnail":
+        return cmd_thumbnail(args, data_dir)
     return 2
 
 

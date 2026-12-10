@@ -36,6 +36,7 @@ Repo: <https://github.com/FlyingGrasss/youtube-agent-setup>
 - [opencode.template.jsonc](https://github.com/FlyingGrasss/youtube-agent-setup/blob/main/agent-setup/opencode.template.jsonc)
 - [agents/](https://github.com/FlyingGrasss/youtube-agent-setup/tree/main/agent-setup/agents)
 - [skills/](https://github.com/FlyingGrasss/youtube-agent-setup/tree/main/agent-setup/skills)
+- [youtube-publish skill](https://github.com/FlyingGrasss/youtube-agent-setup/blob/main/agent-setup/skills/youtube-publish/SKILL.md)
 - [commands/](https://github.com/FlyingGrasss/youtube-agent-setup/tree/main/agent-setup/commands)
 
 ## Folders

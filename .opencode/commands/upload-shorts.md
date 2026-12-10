@@ -2,6 +2,9 @@
 description: Check and upload new finished Shorts to YouTube (private by default)
 ---
 
+Load the `youtube-publish` skill and follow its confirmation workflow. Never
+upload until the user has explicitly approved the metadata block.
+
 Run the local uploader dry-run first:
 
 ```powershell

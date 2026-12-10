@@ -61,6 +61,12 @@ Public (requires `--yes`):
 .\elraenn\UPLOAD.bat upload --privacy public --yes --max 1
 ```
 
+Long video with a thumbnail (JPG/PNG, under 2 MB):
+
+```powershell
+.\elraenn\UPLOAD.bat upload --file "<long video>.mp4" --title "<title>" --privacy private --thumbnail "<thumbnail>.jpg"
+```
+
 Scheduled publish (private until the time):
 
 ```powershell

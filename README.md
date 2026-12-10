@@ -13,7 +13,9 @@ watermark-free 1080x1920 Shorts.
   sources, burn in the new `@kesitler-dunyasi-1` label, and keep the original fps
   and audio.
 - **Upload** finished files from `final versions\` with the YouTube Data API
-  (private by default; optional scheduled publish). See `UPLOAD_SETUP.md`.
+  (private by default; optional scheduled publish). The `youtube-publish` skill
+  requires your confirmation of title, description, tags, privacy, and thumbnail
+  before every upload. See `UPLOAD_SETUP.md`.
 
 The visible launchers live in `elraenn\` (`DOWNLOAD.bat`, `SPLIT.bat`,
 `RENDER NEW.bat`). The scripts, URL list, masks, and optional models live in the
