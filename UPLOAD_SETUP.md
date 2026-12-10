@@ -120,7 +120,23 @@ Check results:
 - Copyright/duplicate/community rejections are reported by YouTube; the script
   does not delete or edit existing videos.
 
-## 6. Security
+## 6. Sharing with another person
+
+You can give someone the same OAuth **client secret** privately; it is not a
+per-user token. Each person still authorizes their own Google account, and their
+`token.json` stays on their own PC.
+
+1. In your Google Cloud project, add their Gmail address under
+   **Google Auth Platform → Audience → Test users** (or publish the app to
+   Production). If you skip this, they get `403 access_denied`.
+2. Send them `client_secret.json` privately. Never put it in the repo or chat.
+3. On their PC, save it as
+   `%LOCALAPPDATA%\youtube-uploader\client_secret.json`.
+4. They run `elraenn\UPLOAD.bat auth` and approve with **their own** Google
+   account. Do not copy your `token.json` to them.
+5. Both users share the project quota (100 uploads/day).
+
+## 7. Security
 
 - Never commit `client_secret.json`, `token.json`, `state.json`, or logs.
 - The script only reads `final versions\` by default.
